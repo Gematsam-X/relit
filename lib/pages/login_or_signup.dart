@@ -1,7 +1,9 @@
 import "dart:ui";
-import "package:material_ui/material_ui.dart";
 
-import "../routes/app_router.dart";
+import "package:material_ui/material_ui.dart";
+import "package:firebase_auth/firebase_auth.dart";
+
+import "../services/auth_service.dart";
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -10,7 +12,7 @@ class LoginPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Accedi a Relit")),
-      body: Center(child: Column()),
+      body: const Center(child: Column()),
     );
   }
 }
@@ -26,8 +28,17 @@ class _SignupPageState extends State<SignupPage> {
   // Controllers
   final emailController = TextEditingController();
   final pwdController = TextEditingController();
+  final nameController = TextEditingController();
+
+  final pwdFocus = FocusNode();
 
   final _formKey = GlobalKey<FormState>();
+
+  // Authentication service
+  final AuthService _authService = AuthService();
+
+  // Loading state
+  bool isLoading = false;
 
   // Validation regex
   final emailRegex = RegExp(
@@ -36,18 +47,23 @@ class _SignupPageState extends State<SignupPage> {
   final pwdRegex = RegExp(
     r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};:,.<>?]).{8,}$',
   );
+  final nameRegex = RegExp(
+    r"^[\p{L}\p{M}]+(?:['’\- ][\p{L}\p{M}]+)*$",
+    unicode: true,
+  );
 
   // Individual password requirements
   bool get hasMinLength => pwdController.text.length >= 8;
+
   bool get hasLowercase => RegExp(r'[a-z]').hasMatch(pwdController.text);
+
   bool get hasUppercase => RegExp(r'[A-Z]').hasMatch(pwdController.text);
+
   bool get hasNumber => RegExp(r'\d').hasMatch(pwdController.text);
+
   bool get hasSpecialChar =>
       RegExp(r'[!@#$%^&*()_+\-=\[\]{};:,.<>?]').hasMatch(pwdController.text);
 
-  final pwdFocus = FocusNode();
-
-  @override
   @override
   void initState() {
     super.initState();
@@ -69,13 +85,87 @@ class _SignupPageState extends State<SignupPage> {
 
   @override
   void dispose() {
-    // Remove listeners and release controllers
+    // Remove listeners
     pwdController.removeListener(_onPasswordChanged);
+    pwdFocus.removeListener(_onFocusChanged);
 
+    // Release resources
     emailController.dispose();
     pwdController.dispose();
+    pwdFocus.dispose();
 
     super.dispose();
+  }
+
+  // Register a new user
+  Future<void> _signup() async {
+    // Validate form
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    setState(() {
+      isLoading = true;
+    });
+
+    try {
+      // Create Firebase account
+      await _authService.signup(
+        email: emailController.text.trim(),
+        password: pwdController.text,
+        displayName: nameController.text.trim(),
+      );
+
+      if (!mounted) return;
+
+      // Show success message
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Account creato con successo!")),
+      );
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+
+      // Handle Firebase authentication errors
+      String message;
+
+      switch (e.code) {
+        case "email-already-in-use":
+          message = "Questa email è già registrata.";
+
+        case "weak-password":
+          message = "La password è troppo debole.";
+
+        case "invalid-email":
+          message = "L'indirizzo email non è valido.";
+
+        case "network-request-failed":
+          message = "Controlla la tua connessione Internet.";
+
+        case "too-many-requests":
+          message = "Troppi tentativi. Riprova più tardi.";
+
+        case "operation-not-allowed":
+          message = "La registrazione tramite email non è abilitata.";
+
+        default:
+          message = "Errore durante la registrazione: ${e.code}";
+      }
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(message)));
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Si è verificato un errore imprevisto.")),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          isLoading = false;
+        });
+      }
+    }
   }
 
   @override
@@ -94,15 +184,22 @@ class _SignupPageState extends State<SignupPage> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  TextFormField(
+                    controller: nameController,
+                    autocorrect: false,
+                    keyboardType: TextInputType.name,
+                    decoration: const InputDecoration(labelText: "Nome"),
+                  ),
                   // Email field
                   TextFormField(
                     controller: emailController,
+                    autocorrect: false,
                     keyboardType: TextInputType.emailAddress,
                     decoration: const InputDecoration(labelText: "Email"),
                     validator: (t) {
-                      if (t == null || t.isEmpty) {
+                      if (t == null || t.trim().isEmpty) {
                         return "Inserisci un'email";
-                      } else if (!emailRegex.hasMatch(t)) {
+                      } else if (!emailRegex.hasMatch(t.trim())) {
                         return "Inserisci un'email valida";
                       }
 
@@ -117,9 +214,7 @@ class _SignupPageState extends State<SignupPage> {
                     controller: pwdController,
                     focusNode: pwdFocus,
                     obscureText: true,
-                    onChanged: (value) {
-                      setState(() {});
-                    },
+                    autocorrect: false,
                     decoration: const InputDecoration(labelText: "Password"),
                     validator: (t) {
                       if (t == null || t.isEmpty) {
@@ -142,6 +237,20 @@ class _SignupPageState extends State<SignupPage> {
                         ? _buildPasswordRequirements()
                         : const SizedBox(width: double.infinity),
                   ),
+
+                  const SizedBox(height: 16),
+
+                  // Signup button
+                  ElevatedButton(
+                    onPressed: isLoading ? null : _signup,
+                    child: isLoading
+                        ? const SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Text("Registrati"),
+                  ),
                 ],
               ),
             ),
@@ -163,12 +272,14 @@ class _SignupPageState extends State<SignupPage> {
           padding: const EdgeInsets.all(16),
 
           decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surface.withOpacity(0.65),
+            color: Theme.of(context).colorScheme.surface
+                .withValues(alpha: 0.65),
 
             borderRadius: BorderRadius.circular(20),
 
             border: Border.all(
-              color: Theme.of(context).colorScheme.outline.withOpacity(0.2),
+              color: Theme.of(context).colorScheme.outline
+                  .withValues(alpha: 0.2),
             ),
           ),
 
@@ -196,7 +307,7 @@ class _SignupPageState extends State<SignupPage> {
                 text: "Una lettera maiuscola",
                 isValid: hasUppercase,
               ),
-              
+
               _PasswordRequirement(
                 text: "Almeno un numero",
                 isValid: hasNumber,
@@ -234,10 +345,10 @@ class _PasswordRequirement extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
 
       decoration: BoxDecoration(
-        color: color.withOpacity(0.08),
+        color: color.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(12),
 
-        border: Border.all(color: color.withOpacity(0.2)),
+        border: Border.all(color: color.withValues(alpha: 0.2)),
       ),
 
       child: Row(

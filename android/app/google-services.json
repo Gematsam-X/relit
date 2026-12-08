@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "962627406207",
+    "project_id": "relit-614f8",
+    "storage_bucket": "relit-614f8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:962627406207:android:e35bd3908fb67302b7b24a",
+        "android_client_info": {
+          "package_name": "it.gematsamx.relit"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "962627406207-4kn7jatv6o4c2tmrosfk84c6phl643cv.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANkdCzSwXGY3G4MBBvLN8h1q-TuLQYKhY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "962627406207-4kn7jatv6o4c2tmrosfk84c6phl643cv.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
