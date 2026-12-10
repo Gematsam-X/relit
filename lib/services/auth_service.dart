@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 
+/// Allows management of Firebase Authentication. Remember to create a local instance of this service in the class where it's used.
 class AuthService {
   // Firebase Authentication instance
   final FirebaseAuth _auth = FirebaseAuth.instance;

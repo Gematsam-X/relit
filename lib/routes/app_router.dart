@@ -1,7 +1,8 @@
 import "package:go_router/go_router.dart";
 import "../pages/landing.dart";
 import "../pages/home.dart";
-import "../pages/login_or_signup.dart";
+import "../pages/login.dart";
+import "../pages/signup.dart";
 
 final GoRouter appRouter = GoRouter(
   initialLocation: "/landing",
