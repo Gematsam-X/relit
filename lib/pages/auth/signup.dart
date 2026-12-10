@@ -1,7 +1,8 @@
+import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 import "package:firebase_auth/firebase_auth.dart";
 
-import "../services/auth_service.dart";
+import "../../services/auth_service.dart";
 
 class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
@@ -26,17 +27,17 @@ class _SignupPageState extends State<SignupPage> {
   bool isLoading = false;
 
   // Email validation regex
-  static final emailRegex = RegExp(
+  final emailRegex = RegExp(
     r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
   );
 
   // Password validation regex
-  static final pwdRegex = RegExp(
+  final pwdRegex = RegExp(
     r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};:,.<>?]).{8,}$',
   );
 
   // Name validation regex
-  static final nameRegex = RegExp(
+  final nameRegex = RegExp(
     r"^[\p{L}\p{M}]+(?:['’\- ][\p{L}\p{M}]+)*$",
     unicode: true,
   );
@@ -74,8 +75,9 @@ class _SignupPageState extends State<SignupPage> {
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Account creato con successo!")),
+      context.push(
+        "/account-created-succesfully",
+        extra: nameController.text.trim(),
       );
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
@@ -278,16 +280,13 @@ class _PasswordRequirementsPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            "La password deve contenere:",
+            "La password deve contenere almeno:",
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
           ),
 
           const SizedBox(height: 14),
 
-          _PasswordRequirement(
-            text: "Almeno 8 caratteri",
-            isValid: hasMinLength,
-          ),
+          _PasswordRequirement(text: "8 caratteri", isValid: hasMinLength),
 
           _PasswordRequirement(
             text: "Una lettera minuscola",
@@ -299,7 +298,7 @@ class _PasswordRequirementsPanel extends StatelessWidget {
             isValid: hasUppercase,
           ),
 
-          _PasswordRequirement(text: "Almeno un numero", isValid: hasNumber),
+          _PasswordRequirement(text: "Un numero", isValid: hasNumber),
 
           _PasswordRequirement(
             text: "Un carattere speciale",

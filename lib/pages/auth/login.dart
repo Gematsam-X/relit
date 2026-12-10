@@ -1,7 +1,8 @@
 import "package:firebase_auth/firebase_auth.dart";
+import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 
-import "../services/auth_service.dart";
+import "../../services/auth_service.dart";
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -57,16 +58,14 @@ class _LoginPageState extends State<LoginPage> {
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Accesso effettuato con successo!")),
-      );
+      context.go("/home");
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
 
       final message = switch (e.code) {
         "user-not-found" => "Non esiste un account associato a questa email.",
         "wrong-password" => "La password inserita non è corretta.",
-        "invalid-credential" => "Email o password non corrette.",
+        "invalid-credential" => "Email o password non corrette, o account inesistente. Verifica di esserti registrato e di aver scritto correttamente email e password.",
         "invalid-email" => "L'indirizzo email non è valido.",
         "user-disabled" => "Questo account è stato disabilitato.",
         "network-request-failed" => "Controlla la tua connessione Internet.",
@@ -152,7 +151,7 @@ class _LoginPageState extends State<LoginPage> {
                             height: 22,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Text("Registrati"),
+                        : const Text("Accedi"),
                   ),
                 ],
               ),
