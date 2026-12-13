@@ -16,9 +16,8 @@ import 'package:flutter/foundation.dart'
 /// ```
 class DefaultFirebaseOptions {
   static FirebaseOptions get currentPlatform {
-    if (kIsWeb) {
-      return web;
-    }
+    if (kIsWeb) return web;
+
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
         return android;
@@ -33,7 +32,10 @@ class DefaultFirebaseOptions {
           'you can reconfigure this by running the FlutterFire CLI again.',
         );
       case TargetPlatform.windows:
-        return windows;
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for windows - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
       case TargetPlatform.linux:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for linux - '
@@ -62,15 +64,5 @@ class DefaultFirebaseOptions {
     messagingSenderId: '962627406207',
     projectId: 'relit-614f8',
     storageBucket: 'relit-614f8.firebasestorage.app',
-  );
-
-  static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyCJH7Rs-drMPbdj5vZoz05oTQXdHgPWhxI',
-    appId: '1:962627406207:web:71e7d69b2a5ff0edb7b24a',
-    messagingSenderId: '962627406207',
-    projectId: 'relit-614f8',
-    authDomain: 'relit-614f8.firebaseapp.com',
-    storageBucket: 'relit-614f8.firebasestorage.app',
-    measurementId: 'G-9EBCJF5DQJ',
   );
 }
