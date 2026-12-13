@@ -46,6 +46,4 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
-
-# Secrets
-/lib/config/backendless_config.dart
+/lib/dev/

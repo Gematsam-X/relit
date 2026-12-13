@@ -53,7 +53,7 @@ class LandingPage extends StatelessWidget {
                         const SizedBox(height: 32),
 
                         Text(
-                          "Benvenuto su Relit",
+                          "Relit",
                           textAlign: TextAlign.center,
                           style: theme.textTheme.headlineMedium?.copyWith(
                             fontWeight: FontWeight.bold,

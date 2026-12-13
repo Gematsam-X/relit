@@ -56,12 +56,12 @@ affidabile l'accesso all'applicazione.
 -   [ ] Implementare il logout.
 -   [x] Gestire gli errori Firebase con messaggi comprensibili.
 -   [x] Gestire gli stati di caricamento durante le operazioni.
--   [ ] Gestire la persistenza della sessione.
+-   [x] Gestire la persistenza della sessione.
 -   [x] Centralizzare l'accesso all'autenticazione in un `AuthService`.
--   [ ] Collegare GoRouter allo stato di autenticazione.
--   [ ] Impedire l'accesso alle pagine private agli utenti non
+-   [x] Collegare GoRouter allo stato di autenticazione.
+-   [x] Impedire l'accesso alle pagine private agli utenti non
     autenticati.
--   [ ] Impedire agli utenti autenticati di tornare alle pagine di
+-   [x] Impedire agli utenti autenticati di tornare alle pagine di
     accesso e registrazione tramite la navigazione.
 -   [ ] Gestire correttamente la scadenza o la perdita della sessione.
 

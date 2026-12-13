@@ -110,6 +110,7 @@ class _LoginPageState extends State<LoginPage> {
                     controller: emailController,
                     keyboardType: TextInputType.emailAddress,
                     autofillHints: const [AutofillHints.email],
+                    autocorrect: false,
                     decoration: const InputDecoration(labelText: "Email"),
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
@@ -130,6 +131,7 @@ class _LoginPageState extends State<LoginPage> {
                     controller: pwdController,
                     obscureText: true,
                     autofillHints: const [AutofillHints.password],
+                    autocorrect: false,
                     decoration: const InputDecoration(labelText: "Password"),
                     validator: (value) {
                       if (value == null || value.isEmpty) {

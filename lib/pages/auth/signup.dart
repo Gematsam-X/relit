@@ -75,7 +75,7 @@ class _SignupPageState extends State<SignupPage> {
 
       if (!mounted) return;
 
-      context.push(
+      context.go(
         "/account-created-succesfully",
         extra: nameController.text.trim(),
       );

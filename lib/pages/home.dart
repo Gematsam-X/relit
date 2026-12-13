@@ -32,7 +32,7 @@ class _HomePageState extends State<HomePage> {
 
                 ElevatedButton(
                   onPressed: () {
-                    context.push("/landing");
+                    context.go("/landing");
                   },
                   child: const Text("Vai alla pagina di landing"),
                 ),
