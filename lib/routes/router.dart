@@ -3,16 +3,26 @@ import "dart:async";
 import "package:firebase_auth/firebase_auth.dart";
 import "package:flutter/foundation.dart";
 import "package:go_router/go_router.dart";
-
 import "../services/auth_service.dart";
 
 // Pages
 import "../pages/onboarding/landing.dart";
-import "../pages/home.dart";
+import "../pages/home/home.dart";
 import "../pages/auth/login.dart";
 import "../pages/auth/signup.dart";
 import "../pages/onboarding/account_created_succesfully.dart";
 import "../pages/onboarding/splash.dart";
+import "../pages/account_manager.dart";
+
+abstract final class AppRoutes {
+  static const home = '/home';
+  static const landing = '/landing';
+  static const login = '/login';
+  static const signup = '/signup';
+  static const splash = '/splash';
+
+  static const accountManager = '/account-manager';
+}
 
 /// Routes accessible without authentication.
 const publicRoutes = {"/login", "/signup", "/landing"};
@@ -60,9 +70,13 @@ final GoRouter appRouter = GoRouter(
     // Landing page.
     GoRoute(path: "/landing", builder: (context, state) => const LandingPage()),
 
-    // Homepage.
+    // Homepage (the following two routes point to the same page).
     GoRoute(
       path: "/home",
+      builder: (context, state) => const HomePage(title: "Relit (home page)"),
+    ),
+    GoRoute(
+      path: "/",
       builder: (context, state) => const HomePage(title: "Relit (home page)"),
     ),
 
@@ -83,8 +97,13 @@ final GoRouter appRouter = GoRouter(
         return AccountCreatedPage(name: name);
       },
     ),
-
     GoRoute(path: "/splash", builder: (context, state) => const SplashPage()),
+
+    // Account manager page.
+    GoRoute(
+      path: "/account-manager",
+      builder: (context, state) => const AccountManager(),
+    ),
   ],
 );
 

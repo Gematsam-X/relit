@@ -1,15 +1,5 @@
 # Relit --- Roadmap di sviluppo
 
-> **Documento:** `ROADMAP.md`\
-> **Aggiornamento:** 13 dicembre 2026\
-> **Stato generale:** sviluppo iniziale\
-> **Stack:** Flutter, Dart, Firebase\
-> **Piattaforme previste:** Android e Web
->
-> Questa roadmap organizza lo sviluppo di Relit in milestone
-> progressive. Le attività completate vanno contrassegnate con `[x]`;
-> quelle ancora da svolgere restano `[ ]`.
-
 ## Obiettivi e principi
 
 Relit è un'applicazione per la gestione personale di informazioni e
@@ -83,7 +73,7 @@ coerente su Android e Web.
 ### Attività
 
 -   [ ] Definire la struttura delle cartelle e dei moduli.
--   [ ] Definire il sistema di navigazione con GoRouter.
+-   [x] Definire il sistema di navigazione con GoRouter.
 -   [ ] Realizzare la Home principale.
 -   [ ] Realizzare la navigazione principale.
 -   [ ] Creare la pagina delle visite.

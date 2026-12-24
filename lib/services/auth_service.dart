@@ -38,23 +38,14 @@ class AuthService {
     );
   }
 
-  // Logout
+  /// Logout the current user.
   Future<void> logout() async {
     await _auth.signOut();
+    
   }
 
   // Send password reset email
   Future<void> resetPassword(String email) async {
     await _auth.sendPasswordResetEmail(email: email);
-  }
-
-  // Send email verification
-  Future<void> sendVerificationEmail() async {
-    await _auth.currentUser?.sendEmailVerification();
-  }
-
-  // Reload current user information
-  Future<void> reloadUser() async {
-    await _auth.currentUser?.reload();
   }
 }

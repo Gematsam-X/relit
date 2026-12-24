@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'routes/app_router.dart';
+import 'routes/router.dart';
 
 import "package:firebase_core/firebase_core.dart";
 
