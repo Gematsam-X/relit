@@ -41,7 +41,6 @@ class AuthService {
   /// Logout the current user.
   Future<void> logout() async {
     await _auth.signOut();
-    
   }
 
   // Send password reset email

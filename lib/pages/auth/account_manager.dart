@@ -43,7 +43,7 @@ class _AccountManagerState extends State<AccountManager> {
     final user = FirebaseAuth.instance.currentUser;
 
     return Scaffold(
-      appBar: RelitAppBar(title: const Text('Account')),
+      appBar: RelitAppBar(title: "Account"),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Center(

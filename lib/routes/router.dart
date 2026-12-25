@@ -3,9 +3,11 @@ import "dart:async";
 import "package:firebase_auth/firebase_auth.dart";
 import "package:flutter/foundation.dart";
 import "package:go_router/go_router.dart";
+
 import "../services/auth_service.dart";
 
 // Pages
+import '../pages/auth/forgot_password.dart';
 import "../pages/onboarding/landing.dart";
 import "../pages/home.dart";
 import "../pages/auth/login.dart";
@@ -20,15 +22,15 @@ abstract final class AppRoutes {
   static const login = '/login';
   static const signup = '/signup';
   static const splash = '/splash';
-
   static const accountManager = '/account-manager';
+  static const forgotPassword = "/forgot-password";
 }
 
 /// Routes accessible without authentication.
-const publicRoutes = {"/login", "/signup", "/landing"};
+const publicRoutes = {"/login", "/signup", "/landing", "/forgot-password"};
 
 /// Routes that authenticated users should not access.
-const guestOnlyRoutes = {"/login", "/signup", "/landing"};
+const guestOnlyRoutes = {"/login", "/signup", "/landing", "forgot-password"};
 
 /// Authentication state listener.
 final authRefreshListenable = AuthRefreshListenable(AuthService());
@@ -83,6 +85,12 @@ final GoRouter appRouter = GoRouter(
     // Authentication pages.
     GoRoute(path: "/login", builder: (context, state) => const LoginPage()),
     GoRoute(path: "/signup", builder: (context, state) => const SignupPage()),
+
+    // Forgot password page.
+    GoRoute(
+      path: "/forgot-password",
+      builder: (context, state) => const ForgotPasswordPage(),
+    ),
 
     // Account creation confirmation.
     GoRoute(

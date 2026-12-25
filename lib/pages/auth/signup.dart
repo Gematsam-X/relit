@@ -1,6 +1,7 @@
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
 import "package:firebase_auth/firebase_auth.dart";
+import "package:relit/components/app_bar.dart";
 
 import "../../services/auth_service.dart";
 
@@ -81,16 +82,41 @@ class _SignupPageState extends State<SignupPage> {
       );
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
-
+      
+      // Translation from Firebase internal errors to human-readable language
       final message = switch (e.code) {
-        "email-already-in-use" => "Questa email è già registrata.",
-        "weak-password" => "La password è troppo debole. Prova a usare una combinazione più complesssa.",
-        "invalid-email" => "L'indirizzo email non è valido.",
-        "network-request-failed" => "Controlla la tua connessione Internet.",
-        "too-many-requests" => "Troppi tentativi. Riprova più tardi.",
-        "operation-not-allowed" =>
-          "La registrazione tramite email non è abilitata.",
-        _ => "Errore durante la registrazione: ${e.code}",
+        // Existing account.
+        'email-already-in-use' => 'Non è stato possibile completare la registrazione. Verifica i dati inseriti e riprova.',
+
+        // Email validation.
+        'invalid-email' ||
+        'missing-email' => 'Inserisci un indirizzo email valido.',
+
+        // Password validation.
+        'weak-password' || 'password-does-not-meet-requirements' =>
+          'La password non soddisfa i requisiti di sicurezza.',
+
+        'missing-password' => 'Inserisci una password.',
+
+        // Request limits.
+        'too-many-requests' ||
+        'quota-exceeded' => 'Troppe richieste. Riprova più tardi.',
+
+        // Network connectivity.
+        'network-request-failed' => 'Impossibile connettersi. Controlla la tua connessione Internet e riprova.',
+
+        // Authentication configuration.
+        'operation-not-allowed' => 'La registrazione tramite email e password non è attualmente abilitata.',
+
+        'app-not-authorized' || 'invalid-api-key' || 'unauthorized-domain' =>
+          'Si è verificato un problema di configurazione. Riprova più tardi.',
+
+        // Internal Firebase errors.
+        'internal-error' || 'unknown' || 'unknown-error' =>
+          'Si è verificato un errore temporaneo. Riprova più tardi.',
+
+        // Unexpected Firebase errors.
+        _ => 'Non è stato possibile creare l’account. Riprova più tardi.',
       };
 
       ScaffoldMessenger.of(context)
@@ -113,7 +139,7 @@ class _SignupPageState extends State<SignupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Registrati su Relit")),
+      appBar: RelitAppBar(title: "Registrati su Relit"),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),

@@ -20,7 +20,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: RelitAppBar(title: Text("Relit")),
+      appBar: RelitAppBar(title: "Relit"),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

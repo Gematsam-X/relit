@@ -42,8 +42,8 @@ affidabile l'accesso all'applicazione.
 ### Attività
 
 -   [x] Completare il flusso di registrazione e login.
--   [ ] Implementare il recupero della password.
--   [ ] Implementare il logout.
+-   [x] Implementare il recupero della password.
+-   [x] Implementare il logout.
 -   [x] Gestire gli errori Firebase con messaggi comprensibili.
 -   [x] Gestire gli stati di caricamento durante le operazioni.
 -   [x] Gestire la persistenza della sessione.
@@ -53,7 +53,7 @@ affidabile l'accesso all'applicazione.
     autenticati.
 -   [x] Impedire agli utenti autenticati di tornare alle pagine di
     accesso e registrazione tramite la navigazione.
--   [ ] Gestire correttamente la scadenza o la perdita della sessione.
+-   [x] Gestire correttamente la scadenza o la perdita della sessione.
 
 ### Criteri di completamento
 

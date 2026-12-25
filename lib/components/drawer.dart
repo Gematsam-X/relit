@@ -31,7 +31,6 @@ class AppDrawer extends StatelessWidget {
 
     return NavigationDrawer(
       selectedIndex: selectedIndex,
-      
 
       onDestinationSelected: (index) {
         Navigator.pop(context);
@@ -106,10 +105,11 @@ class AppDrawer extends StatelessWidget {
 
                     const SizedBox(width: 8),
 
-                    Icon(
-                      Icons.chevron_right,
-                      color: colorScheme.onSurfaceVariant,
-                    ),
+                    if (!isAccountSelected)
+                      Icon(
+                        Icons.chevron_right,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
                   ],
                 ),
               ),
