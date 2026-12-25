@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:relit/pages/home/drawer.dart';
 
 import '../services/auth_service.dart';
 
@@ -128,10 +129,8 @@ class _AccountManagerState extends State<AccountManager> {
                   title: 'Elimina account',
                   description: 'Elimina definitivamente il tuo account e i dati associati.',
                   destructive: true,
-                  onTap: _isLoading
-                      ? null
-                      : null,
-                      // TODO: Implement user (and their data) elimination.
+                  onTap: _isLoading ? null : null,
+                  // TODO: Implement user (and their data) elimination.
                 ),
 
                 if (_isLoading) ...[
@@ -143,6 +142,7 @@ class _AccountManagerState extends State<AccountManager> {
           ),
         ),
       ),
+      drawer: AppDrawer(),
     );
   }
 }
