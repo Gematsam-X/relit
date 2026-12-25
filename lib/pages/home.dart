@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-import 'package:relit/pages/home/drawer.dart';
+import 'package:relit/components/app_bar.dart';
+import 'package:relit/components/drawer.dart';
 
-import "../../services/auth_service.dart";
+import "../services/auth_service.dart";
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key, required this.title});
@@ -19,11 +20,7 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
-      ),
-
+      appBar: RelitAppBar(title: Text("Relit")),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

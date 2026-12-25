@@ -7,12 +7,12 @@ import "../services/auth_service.dart";
 
 // Pages
 import "../pages/onboarding/landing.dart";
-import "../pages/home/home.dart";
+import "../pages/home.dart";
 import "../pages/auth/login.dart";
 import "../pages/auth/signup.dart";
 import "../pages/onboarding/account_created_succesfully.dart";
 import "../pages/onboarding/splash.dart";
-import "../pages/account_manager.dart";
+import "../pages/auth/account_manager.dart";
 
 abstract final class AppRoutes {
   static const home = '/home';

@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:relit/pages/home/drawer.dart';
+import 'package:relit/components/app_bar.dart';
+import 'package:relit/components/drawer.dart';
 
-import '../services/auth_service.dart';
+import '../../services/auth_service.dart';
 
 class AccountManager extends StatefulWidget {
   const AccountManager({super.key});
@@ -42,7 +43,7 @@ class _AccountManagerState extends State<AccountManager> {
     final user = FirebaseAuth.instance.currentUser;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Account')),
+      appBar: RelitAppBar(title: const Text('Account')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Center(

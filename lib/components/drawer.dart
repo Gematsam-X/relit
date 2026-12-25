@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:relit/services/auth_service.dart';
 
-import '../../routes/router.dart';
+import '../routes/router.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -31,6 +31,7 @@ class AppDrawer extends StatelessWidget {
 
     return NavigationDrawer(
       selectedIndex: selectedIndex,
+      
 
       onDestinationSelected: (index) {
         Navigator.pop(context);
