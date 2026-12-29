@@ -1,13 +1,11 @@
-import 'package:material_ui/material_ui.dart';
-
-import 'routes/router.dart';
-
+import "package:firebase_auth/firebase_auth.dart";
 import "package:firebase_core/firebase_core.dart";
+import "package:flutter/foundation.dart";
+import 'package:material_ui/material_ui.dart';
+import "package:relit/theme/theme.dart";
 
 import "firebase_options.dart";
-
-import "package:flutter/foundation.dart";
-import "package:firebase_auth/firebase_auth.dart";
+import 'routes/router.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,9 +24,9 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       title: 'Relit',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
       routerConfig: appRouter,
     );
   }

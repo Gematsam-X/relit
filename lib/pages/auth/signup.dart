@@ -1,6 +1,6 @@
+import "package:firebase_auth/firebase_auth.dart";
 import "package:go_router/go_router.dart";
 import "package:material_ui/material_ui.dart";
-import "package:firebase_auth/firebase_auth.dart";
 import "package:relit/components/app_bar.dart";
 
 import "../../services/auth_service.dart";
@@ -82,7 +82,7 @@ class _SignupPageState extends State<SignupPage> {
       );
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
-      
+
       // Translation from Firebase internal errors to human-readable language
       final message = switch (e.code) {
         // Existing account.

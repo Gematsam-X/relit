@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:relit/components/app_bar.dart';
 import 'package:relit/components/drawer.dart';
 
