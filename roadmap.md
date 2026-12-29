@@ -74,6 +74,7 @@ coerente su Android e Web.
 
 -   [ ] Definire la struttura delle cartelle e dei moduli.
 -   [x] Definire il sistema di navigazione con GoRouter.
+-   [x] Aggiungere un tema personalizzato.
 -   [ ] Realizzare la Home principale.
 -   [ ] Realizzare la navigazione principale.
 -   [ ] Creare la pagina delle visite.
@@ -82,7 +83,6 @@ coerente su Android e Web.
 -   [ ] Creare la sezione documenti.
 -   [ ] Creare la pagina delle impostazioni.
 -   [ ] Creare la pagina del profilo utente.
--   [ ] Definire componenti UI riutilizzabili.
 -   [ ] Gestire gli stati vuoti, di caricamento e di errore.
 -   [ ] Adattare layout e navigazione alle dimensioni di Android e Web.
 -   [ ] Verificare accessibilità, leggibilità e coerenza grafica.
