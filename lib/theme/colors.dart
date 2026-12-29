@@ -39,9 +39,6 @@ const ColorScheme lightColorScheme = ColorScheme(
   surfaceContainer: Color(0xFFEAEFE9),
   surfaceContainerHigh: Color(0xFFE4EAE3),
   surfaceContainerHighest: Color(0xFFDEE4DE),
-
-  // Surface variants
-  surfaceVariant: Color(0xFFDBE5DF),
   onSurfaceVariant: Color(0xFF404944),
 
   // Outlines
@@ -96,9 +93,6 @@ const ColorScheme darkColorScheme = ColorScheme(
   surfaceContainer: Color(0xFF1B211D),
   surfaceContainerHigh: Color(0xFF262B27),
   surfaceContainerHighest: Color(0xFF303632),
-
-  // Surface variants
-  surfaceVariant: Color(0xFF404944),
   onSurfaceVariant: Color(0xFFBFC9C3),
 
   // Outlines
