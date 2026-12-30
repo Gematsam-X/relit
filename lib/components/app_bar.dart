@@ -1,17 +1,27 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:relit/components/profile_avatar.dart';
 
 /// Custom AppBar providing a consistent look across all pages.
 class RelitAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const RelitAppBar({super.key, required this.title, this.showDrawer = true});
+  const RelitAppBar({
+    super.key,
+    required this.title,
+    this.showDrawer = true,
+    this.showProfileIcon = false,
+  });
 
   final String title;
   final bool showDrawer;
+  final bool showProfileIcon;
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return AppBar(
-      backgroundColor: Theme.of(context).colorScheme.surfaceContainer,
+      backgroundColor: colorScheme.surfaceContainer,
       title: Text(title),
+
       leading: showDrawer
           ? Builder(
               builder: (context) => IconButton(
@@ -25,7 +35,10 @@ class RelitAppBar extends StatelessWidget implements PreferredSizeWidget {
               icon: const BackButtonIcon(),
               onPressed: () => Navigator.maybePop(context),
             ),
+
       automaticallyImplyLeading: false,
+
+      actions: [if (showProfileIcon) ProfileAvatar()],
     );
   }
 
