@@ -108,23 +108,20 @@ end-to-end prima di archiviare dati medici reali.
 
 ### Gestione delle chiavi
 
--   [ ] Definire formalmente il modello delle chiavi.
--   [ ] Generare una Master Key casuale da 256 bit.
--   [ ] Definire il meccanismo di protezione e recupero della Master
+-   [x] Definire formalmente il modello delle chiavi.
+-   [x] Generare una Master Key casuale da 256 bit.
+-   [x] Definire il meccanismo di protezione e recupero della Master
     Key.
 -   [ ] Implementare il flusso di recupero della chiave dopo
     l'autenticazione.
 -   [ ] Implementare il flusso di recupero tramite il meccanismo scelto
     per l'account.
--   [ ] Definire e implementare la chiave di recupero, se prevista dal
-    modello definitivo.
 -   [ ] Gestire il caso in cui la chiave non sia disponibile sul
     dispositivo.
--   [ ] Gestire il cambio di password senza perdere la possibilità di
+-   [x] Gestire il cambio di password senza perdere la possibilità di
     decifrare i dati.
 -   [ ] Definire la procedura di cambio o rotazione delle chiavi.
--   [ ] Definire cosa accade in caso di perdita della password e della
-    chiave di recupero.
+-   [x] Definire cosa accade in caso di perdita della password.
 
 ### Cifratura e decifratura
 
