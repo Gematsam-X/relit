@@ -1,0 +1,101 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId;
+    }
+
+    function hasExactFields(data, fields) {
+      return data is map
+        && data.keys().hasAll(fields)
+        && data.keys().hasOnly(fields);
+    }
+
+    function isValidBase64Url32(value) {
+      return value is string
+        && value.matches('^[A-Za-z0-9_-]{43}=$');
+    }
+
+    function isValidKeyring(keyring, userId) {
+      return hasExactFields(keyring, [
+          'version',
+          'uid',
+          'masterKeyId',
+          'envelopes'
+        ])
+        && keyring.version is int
+        && keyring.version == 1
+        && keyring.uid == userId
+        && keyring.masterKeyId is string
+        && keyring.masterKeyId.size() > 0
+        && keyring.masterKeyId.size() <= 128
+        && keyring.envelopes is list
+        && keyring.envelopes.size() >= 1;
+    }
+
+    function isValidKeyringDocument(data, userId) {
+      return hasExactFields(data, [
+          'uid',
+          'revision',
+          'keyring',
+          'updatedAt'
+        ])
+        && data.uid is string
+        && data.uid == userId
+        && data.revision is int
+        && data.revision >= 1
+        && isValidKeyring(data.keyring, userId)
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{userId}/security/keyring {
+
+      // Only the authenticated owner can retrieve the keyring.
+      allow get: if isOwner(userId);
+
+      // Collection queries are not needed.
+      allow list: if false;
+
+      // A new keyring must always start at revision 1.
+      allow create: if isOwner(userId)
+        && isValidKeyringDocument(
+          request.resource.data,
+          userId
+        )
+        && request.resource.data.revision == 1;
+
+      // Updates must increment the revision exactly once.
+      allow update: if isOwner(userId)
+        && isValidKeyringDocument(
+          request.resource.data,
+          userId
+        )
+        && resource.data.uid == userId
+        && resource.data.revision is int
+        && resource.data.revision >= 1
+        && request.resource.data.revision
+          == resource.data.revision + 1
+        && request.resource.data.keyring.masterKeyId
+          == resource.data.keyring.masterKeyId
+        && request.resource.data.diff(resource.data)
+          .affectedKeys()
+          .hasOnly([
+            'revision',
+            'keyring',
+            'updatedAt'
+          ]);
+
+      // Keyrings cannot be deleted through direct client access.
+      allow delete: if false;
+    }
+
+    // Everything else remains inaccessible.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
